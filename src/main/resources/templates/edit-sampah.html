@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Sampah</title>
+</head>
+<body>
+
+<h1>Edit Data Sampah</h1>
+
+<form action="/sampah/update" method="post">
+    <input type="hidden" name="id" th:value="${sampah.id}">
+
+    Nama Sampah:
+    <input type="text" name="nama" th:value="${sampah.nama}" required>
+    <br><br>
+
+    Jenis Sampah:
+    <select name="jenis" required>
+        <option th:selected="${sampah.jenis == 'Organik'}">Organik</option>
+        <option th:selected="${sampah.jenis == 'Anorganik'}">Anorganik</option>
+        <option th:selected="${sampah.jenis == 'B3'}">B3</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/sampah">← Kembali</a>
+
+</body>
+</html>

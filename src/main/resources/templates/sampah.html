@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    padding: 20px;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+th {
+    background-color: #ecf0f1;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+}
+</style>
+
+    <title>Manajemen Sampah</title>
+</head>
+<body>
+<div class="container"> 
+<h1>Manajemen Sampah</h1>
+
+<h3>Tambah Sampah</h3>
+<form action="/sampah/tambah" method="post">
+    Nama Sampah:
+    <input type="text" name="nama" required>
+    <br><br>
+
+    Jenis Sampah:
+    <select name="jenis" required>
+    <option value="">-- Pilih Jenis Sampah --</option>
+    <option value="Organik">Organik</option>
+    <option value="Anorganik">Anorganik</option>
+    <option value="B3">B3</option>
+    <option value="Daur Ulang">Daur Ulang</option>
+</select>
+
+    <br><br>
+
+    <button type="submit">Tambah</button>
+</form>
+
+
+<hr>
+
+<h3>Daftar Sampah</h3>
+<table border="1" width="100%">
+    <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Jenis</th>
+        <th>Aksi</th>
+    </tr>
+
+    <tr th:each="sampah, stat : ${listSampah}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${sampah.nama}"></td>
+        <td th:text="${sampah.jenis}"></td>
+        <td>
+            <a th:href="@{/sampah/edit/{id}(id=${sampah.id})}">Edit</a> |
+            <a th:href="@{/sampah/hapus/{id}(id=${sampah.id})}"
+               onclick="return confirm('Yakin hapus?')">Hapus</a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+<hr>
+
+<h2>🤖 Chatbot Manajemen Sampah</h2>
+
+<form id="chatForm">
+    <input type="text" id="userMessage" placeholder="Tanya tentang pengelolaan sampah..." style="width:70%" required>
+    <button type="submit">Kirim</button>
+</form>
+
+<div id="chatResult" style="margin-top:15px; white-space: pre-wrap;"></div>
+
+</div>
+<script>
+document.getElementById("chatForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const message = document.getElementById("userMessage").value;
+    const resultDiv = document.getElementById("chatResult");
+
+    resultDiv.innerHTML = "⏳ Mengetik...";
+
+    const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+    });
+
+    const data = await response.json();
+    resultDiv.innerHTML = "🤖 " + data.reply;
+});
+console.log(data);
+
+</script>
+
+</body>
+</html>
